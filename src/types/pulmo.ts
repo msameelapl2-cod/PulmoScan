@@ -186,4 +186,4 @@ export interface ScanHistoryRecord {
   dicomMeta?: PreprocessingState['dicomMeta'];
 }
 
-export type ActiveTab = 'scanner' | 'databank' | 'progression' | 'history';
+export type ActiveTab = 'scanner' | 'databank' | 'progression' | 'history' | 'demo';

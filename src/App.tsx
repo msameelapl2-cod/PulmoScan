@@ -40,6 +40,7 @@ import { AnalysisReport } from './components/AnalysisReport';
 import { DataBankView } from './components/DataBankView';
 import { HistoryView } from './components/HistoryView';
 import { ProgressionView } from './components/ProgressionView';
+import { DemoVideoStudio } from './components/DemoVideoStudio';
 
 const DEFAULT_CONTEXT: ClinicalContext = {
   modality: 'Auto-Detect',
@@ -584,6 +585,7 @@ export default function App() {
                 ['databank', 'Data Bank'],
                 ['progression', 'Progression'],
                 ['history', 'History'],
+                ['demo', 'Demo'],
               ] as Array<[ActiveTab, string]>
             ).map(([id, label]) => (
               <button
@@ -1105,6 +1107,8 @@ export default function App() {
             onStartNewScan={() => setActiveTab('scanner')}
           />
         )}
+
+        {activeTab === 'demo' && <DemoVideoStudio />}
       </main>
 
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
