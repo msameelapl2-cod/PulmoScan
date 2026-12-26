@@ -1,0 +1,6 @@
+{
+  "name": "PulmoScan",
+  "description": "Clinical decision-support platform for early-stage lung nodule screening featuring DICOM HU preprocessing, dual-perspective local and global analysis, explainable heatmaps, similarity-based databank retrieval, ensemble risk stratification, longitudinal progression tracking, and human-in-the-loop review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

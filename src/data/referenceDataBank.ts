@@ -1,0 +1,266 @@
+import type { ReferenceCase } from '../types/pulmo';
+
+export const BUILTIN_REFERENCE_CASES: ReferenceCase[] = [
+  {
+    id: 'ref-001',
+    code: 'REF-001',
+    title: 'Clear Bilateral Parenchyma',
+    modality: 'CT',
+    viewLabel: 'Axial Lung Window',
+    lungRads: '1',
+    classification: 'Benign',
+    pathologyOutcome: 'Normal',
+    noduleType: 'None Detected',
+    sizeMm: '0 mm',
+    anatomicalZone: 'Bilateral Lung Fields',
+    imageUrl: '/src/assets/images/lung_ct_normal_1798299482550.jpg',
+    summary:
+      'Normal baseline thoracic CT slice with clear, symmetric dark lung parenchyma, sharp branching pulmonary vasculature, and intact pleural margins without focal opacity.',
+    keyFeatures: [
+      'Symmetric parenchymal attenuation',
+      'No focal solid or subsolid nodules',
+      'Sharp bronchial tree & vascular tapering',
+      'Clean costophrenic & pleural borders',
+    ],
+    pathologyContext:
+      'Represents a negative baseline screening exam (ACR Lung-RADS Category 1) with no imaging features suspicious for malignancy.',
+    followUpGuideline: 'Continue annual low-dose CT (LDCT) screening in 12 months for eligible patients.',
+    malignancyBenchmark: '< 1%',
+    morphologyProfile: {
+      spiculation: 4,
+      calcification: 6,
+      groundGlass: 5,
+      borderIrregularity: 4,
+      vascularConvergence: 8,
+      pleuralTagging: 5,
+    },
+  },
+  {
+    id: 'ref-002',
+    code: 'REF-002',
+    title: 'Calcified Benign Granuloma',
+    modality: 'CT',
+    viewLabel: 'Axial Lung Window',
+    lungRads: '2',
+    classification: 'Benign',
+    pathologyOutcome: 'Benign',
+    noduleType: 'Calcified Solid',
+    sizeMm: '7–9 mm',
+    anatomicalZone: 'Right Lower Lobe (Lateral)',
+    imageUrl: '/src/assets/images/lung_ct_granuloma_1798299483726.jpg',
+    summary:
+      'Well-circumscribed, smooth spherical nodule demonstrating high-attenuation diffuse central calcification consistent with a healed post-infectious granuloma.',
+    keyFeatures: [
+      'Diffuse dense calcification',
+      'Smooth, sharply marginated border',
+      'No radiating spicules or halo',
+      'Stable benign surrounding parenchyma',
+    ],
+    pathologyContext:
+      'Typical benign appearance (Lung-RADS Category 2). Benign calcification patterns strongly favor prior granulomatous inflammation over primary lung neoplasm.',
+    followUpGuideline: 'Continue annual low-dose CT screening in 12 months; verify stability against prior studies when available.',
+    malignancyBenchmark: '< 1%',
+    morphologyProfile: {
+      spiculation: 8,
+      calcification: 96,
+      groundGlass: 6,
+      borderIrregularity: 10,
+      vascularConvergence: 12,
+      pleuralTagging: 10,
+    },
+    sampleRoi: {
+      label: 'Calcified Granuloma (RLL)',
+      box: [565, 180, 668, 272],
+    },
+  },
+  {
+    id: 'ref-003',
+    code: 'REF-003',
+    title: 'Pure Ground-Glass Nodule',
+    modality: 'CT',
+    viewLabel: 'Thin-Section Axial CT',
+    lungRads: '3',
+    classification: 'Early Stage',
+    pathologyOutcome: 'Indeterminate',
+    noduleType: 'Pure Ground-Glass (pGGN)',
+    sizeMm: '11–14 mm',
+    anatomicalZone: 'Left Upper Lobe (Peripheral)',
+    imageUrl: '/src/assets/images/lung_ct_ggn_1798299483509.jpg',
+    summary:
+      'Subtle, hazy focal increase in attenuation through which underlying pulmonary vessels remain faintly visible. No internal solid component identified on thin-section imaging.',
+    keyFeatures: [
+      'Preserved underlying vascular markings',
+      'Absence of solid internal core',
+      'Slightly hazy rounded margin',
+      'Peripheral subpleural distribution',
+    ],
+    pathologyContext:
+      'Persistent pure GGO lesions may represent focal interstitial fibrosis, atypical adenomatous hyperplasia (AAH), or indolent adenocarcinoma in situ (AIS). Early detection allows conservative surveillance.',
+    followUpGuideline: 'Short-interval 6-month LDCT follow-up to evaluate persistence or interval growth of a solid component.',
+    malignancyBenchmark: '1–2%',
+    morphologyProfile: {
+      spiculation: 18,
+      calcification: 6,
+      groundGlass: 92,
+      borderIrregularity: 36,
+      vascularConvergence: 28,
+      pleuralTagging: 34,
+    },
+    sampleRoi: {
+      label: 'Pure Ground-Glass Opacity (LUL)',
+      box: [302, 682, 430, 796],
+    },
+  },
+  {
+    id: 'ref-004',
+    code: 'REF-004',
+    title: 'Part-Solid Subsolid Nodule',
+    modality: 'CT',
+    viewLabel: 'High-Resolution Axial CT',
+    lungRads: '4A',
+    classification: 'Early Stage',
+    pathologyOutcome: 'Malignant',
+    noduleType: 'Part-Solid (Subsolid)',
+    sizeMm: '18–22 mm total / 6–8 mm solid core',
+    anatomicalZone: 'Right Upper Lobe (Anterior)',
+    imageUrl: '/src/assets/images/lung_ct_part_solid_1798299483581.jpg',
+    summary:
+      'Classic subsolid lesion demonstrating an eccentric dense central solid component completely ringed by a hazy ground-glass opacity halo, with subtle adjacent vascular tethering.',
+    keyFeatures: [
+      'Distinct central solid core',
+      'Surrounding ground-glass halo',
+      'Mildly irregular outer contour',
+      'Early bronchial/vascular convergence',
+    ],
+    pathologyContext:
+      'Key early-stage screening hallmark (Lung-RADS Category 4A). Persistent part-solid nodules with a growing solid core >= 6 mm carry meaningful risk for minimally invasive or Stage IA lung adenocarcinoma.',
+    followUpGuideline: '3-month LDCT follow-up; consider PET/CT if solid component measures >= 8 mm and remains persistent.',
+    malignancyBenchmark: '5–15%',
+    morphologyProfile: {
+      spiculation: 42,
+      calcification: 12,
+      groundGlass: 78,
+      borderIrregularity: 58,
+      vascularConvergence: 62,
+      pleuralTagging: 40,
+    },
+    sampleRoi: {
+      label: 'Part-Solid Nodule (RUL)',
+      box: [268, 198, 442, 355],
+    },
+  },
+  {
+    id: 'ref-005',
+    code: 'REF-005',
+    title: 'Spiculated Solid Nodule',
+    modality: 'CT',
+    viewLabel: 'Diagnostic Axial CT',
+    lungRads: '4B',
+    classification: 'High Suspicion',
+    pathologyOutcome: 'Malignant',
+    noduleType: 'Solid Spiculated',
+    sizeMm: '17–21 mm',
+    anatomicalZone: 'Left Lower Lobe (Posterior)',
+    imageUrl: '/src/assets/images/lung_ct_spiculated_1798299482073.jpg',
+    summary:
+      'Solitary dense solid nodule exhibiting pronounced corona radiata spiculations radiating into surrounding lung parenchyma with mild architectural distortion and pleural tethering.',
+    keyFeatures: [
+      'Radiating spiculated margins (corona radiata)',
+      'Homogeneous solid soft-tissue density',
+      'Architectural distortion & pleural tagging',
+      'Prominent vascular convergence',
+    ],
+    pathologyContext:
+      'High-suspicion morphological signature (Lung-RADS Category 4B). Spiculation reflects desmoplastic tissue reaction or local lymphatic infiltration strongly associated with primary bronchogenic carcinoma.',
+    followUpGuideline: 'Diagnostic chest CT with or without contrast, PET/CT evaluation, and tissue sampling consultation.',
+    malignancyBenchmark: '> 15%',
+    morphologyProfile: {
+      spiculation: 94,
+      calcification: 10,
+      groundGlass: 18,
+      borderIrregularity: 88,
+      vascularConvergence: 82,
+      pleuralTagging: 76,
+    },
+    sampleRoi: {
+      label: 'Spiculated Solid Nodule (LLL)',
+      box: [528, 635, 725, 815],
+    },
+  },
+  {
+    id: 'ref-006',
+    code: 'REF-006',
+    title: 'Lobulated Peripheral Mass',
+    modality: 'X-Ray',
+    viewLabel: 'PA Chest Radiograph',
+    lungRads: '4X',
+    classification: 'High Suspicion',
+    pathologyOutcome: 'Malignant',
+    noduleType: 'Solid Lobulated Mass',
+    sizeMm: '28–34 mm',
+    anatomicalZone: 'Right Upper Zone (Peripheral)',
+    imageUrl: '/src/assets/images/lung_xray_mass_1798299485350.jpg',
+    summary:
+      'Discrete rounded, subtly lobulated radio-opaque mass projecting over the lateral right upper lung field between the anterior second and fourth ribs on standard PA radiograph.',
+    keyFeatures: [
+      'Focal rounded mass opacity > 25 mm',
+      'Subtle lobulated peripheral contour',
+      'Clear contrast against aerated lung zone',
+      'Warrants cross-sectional CT characterization',
+    ],
+    pathologyContext:
+      'Radiographic mass exhibiting additional suspicious contour features (Lung-RADS 4X equivalent on follow-up CT). Projectional X-ray findings should always be confirmed with thin-section chest CT.',
+    followUpGuideline: 'Prompt cross-sectional diagnostic CT, PET/CT staging evaluation, and thoracic specialist referral.',
+    malignancyBenchmark: '> 15%',
+    morphologyProfile: {
+      spiculation: 52,
+      calcification: 14,
+      groundGlass: 12,
+      borderIrregularity: 76,
+      vascularConvergence: 58,
+      pleuralTagging: 66,
+    },
+    sampleRoi: {
+      label: 'Lobulated Mass (Right Upper Zone)',
+      box: [345, 138, 455, 290],
+    },
+  },
+];
+
+export const LUNG_RADS_GUIDE: Array<{
+  category: string;
+  label: string;
+  risk: string;
+  action: string;
+}> = [
+  {
+    category: '1',
+    label: 'Negative',
+    risk: '< 1%',
+    action: 'Annual LDCT screening in 12 months',
+  },
+  {
+    category: '2',
+    label: 'Benign Appearance',
+    risk: '< 1%',
+    action: 'Continue annual LDCT screening in 12 months',
+  },
+  {
+    category: '3',
+    label: 'Probably Benign',
+    risk: '1–2%',
+    action: 'Follow-up LDCT in 6 months',
+  },
+  {
+    category: '4A',
+    label: 'Suspicious',
+    risk: '5–15%',
+    action: '3-month LDCT or PET/CT if solid >= 8 mm',
+  },
+  {
+    category: '4B / 4X',
+    label: 'Very Suspicious',
+    risk: '> 15%',
+    action: 'Diagnostic CT, PET/CT, and biopsy evaluation',
+  },
+];
