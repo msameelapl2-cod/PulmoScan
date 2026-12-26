@@ -188,7 +188,7 @@ function renderScene(
   ctx.font = '500 14px "Plus Jakarta Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('pulmoscan.app/scanner', winX + winW / 2, winY + 27);
+  ctx.fillText('pulmoscan-1.ai.studio/#demo', winX + winW / 2, winY + 27);
 
   // App Navy-Blue Top Header Bar
   const navY = winY + 55;
@@ -891,6 +891,17 @@ export function DemoVideoStudio() {
           </h1>
           <p className="mt-1 text-sm text-slate-600 max-w-2xl">
             Live 16:9 60fps canvas animation demonstrating drag-and-drop CT upload, cyan progress scan, XAI Heatmap toggle, calibrated Moderate Risk meter, and databank retrieval—rendered locally with zero API fees.
+          </p>
+          <p className="mt-1.5 text-xs text-slate-500">
+            Direct link:{' '}
+            <a
+              href="https://pulmoscan-1.ai.studio/#demo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-sky-700 hover:text-sky-900 underline underline-offset-2"
+            >
+              https://pulmoscan-1.ai.studio/#demo
+            </a>
           </p>
         </div>
 

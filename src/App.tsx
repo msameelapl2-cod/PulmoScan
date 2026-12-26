@@ -57,10 +57,37 @@ const HU_WINDOWS: Record<'lung' | 'mediastinal' | 'bone' | 'contrast', { ww: num
   contrast: { ww: 900, wl: -500 },
 };
 
+const VALID_TABS: ActiveTab[] = ['scanner', 'databank', 'progression', 'history', 'demo'];
+
+function getTabFromHash(): ActiveTab {
+  if (typeof window === 'undefined') return 'scanner';
+  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase() as ActiveTab;
+  return VALID_TABS.includes(raw) ? raw : 'scanner';
+}
+
 export default function App() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>('scanner');
+  const [activeTab, setActiveTabState] = useState<ActiveTab>(() => getTabFromHash());
+
+  const setActiveTab = useCallback((tab: ActiveTab) => {
+    setActiveTabState(tab);
+    if (typeof window !== 'undefined') {
+      const targetHash = tab === 'scanner' ? '' : `#${tab}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, '', targetHash || window.location.pathname + window.location.search);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveTabState(getTabFromHash());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
   const [customCases, setCustomCases] = useState<ReferenceCase[]>(() =>
     loadCustomReferenceCases()
   );
